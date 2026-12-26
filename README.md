@@ -2,7 +2,7 @@
 
 **Losing: −₹21.52 per night order vs +₹97.17 per day order.** The free-delivery offer's lift faded from 37% to 0% in 8 weeks.
 
-- **Live dashboard:** _add your Streamlit URL here_
+- **Live dashboard:** https://zippto-night-owl-dharshu.streamlit.app/
 - **Report:** [reports/Zippto_Night_Owl_Report.pdf](reports/Zippto_Night_Owl_Report.pdf)
 - **CFO memo (1 page):** [reports/CFO_Memo.pdf](reports/CFO_Memo.pdf)
 - **12 answers with queries:** [ANSWERS.md](ANSWERS.md)
