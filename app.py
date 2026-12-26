@@ -1,5 +1,5 @@
 """Zippto Night Owl dashboard. Run: streamlit run app.py"""
-import json, os, pathlib, re
+import json, os, pathlib, re, time
 import duckdb, pandas as pd, plotly.express as px, requests, streamlit as st
 
 ROOT = pathlib.Path(__file__).parent
@@ -161,13 +161,26 @@ def secret(name, default=None):
     except Exception: return os.environ.get(name, default)
 
 def to_sql(question, key):
-    model = secret("GEMINI_MODEL", "gemini-3.8-flash")
+    """Ask Gemini for SQL. If a model is busy or unavailable, retry and then try a backup model."""
+    models = [secret("GEMINI_MODEL", "gemini-3.8-flash"), "gemini-3.6-flash", "gemini-3.5-flash-lite"]
     prompt = f"Write one DuckDB SELECT query answering the question. Return only SQL.\n{SCHEMA}\nQuestion: {question}"
-    r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                      headers={"x-goog-api-key": key}, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=60)
-    r.raise_for_status()
-    text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-    return re.sub(r"^```(?:sql)?|```$", "", text.strip(), flags=re.M).strip()
+    error = None
+    for model in dict.fromkeys(models):
+        for attempt in range(2):
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  headers={"x-goog-api-key": key}, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=45)
+                r.raise_for_status()
+                text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+                return re.sub(r"^```(?:sql)?|```$", "", text.strip(), flags=re.M).strip()
+            except requests.Timeout as err:
+                error = err; break
+            except requests.HTTPError as err:
+                error, status = err, err.response.status_code
+                if status in (400, 401, 403): raise   # bad key or request: another model will not help
+                if status in (404, 429): break
+                time.sleep(2)
+    raise error
 
 EXAMPLES = {
     "Night vs day margin per order since launch": "SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, round(avg(cm),2) AS cm_per_order FROM orders WHERE since_launch GROUP BY 1",
@@ -186,7 +199,8 @@ with tab_ask:
         sql = None
         if key and question:
             if st.session_state.get("q") != question:
-                st.session_state.q, st.session_state.sql = question, to_sql(question, key)
+                new_sql = to_sql(question, key)   # store only after success, so a failed call can be retried
+                st.session_state.q, st.session_state.sql = question, new_sql
             sql = st.session_state.sql
         elif example != "—":
             sql = EXAMPLES[example]
@@ -195,6 +209,12 @@ with tab_ask:
             st.dataframe(run_sql(sql), hide_index=True)
             st.caption("AI-written SQL can be wrong: read the query before trusting the number.")
     except requests.HTTPError as err:
-        st.error(f"The AI service returned HTTP {err.response.status_code}. Check the key and model name.")
+        code = err.response.status_code
+        if code in (429, 500, 503):
+            st.warning(f"The AI service is busy (HTTP {code}). Wait a minute and press Enter again, or pick an example question.")
+        else:
+            st.error(f"The AI service returned HTTP {code}. Check the API key and model name.")
+    except requests.RequestException:
+        st.warning("Could not reach the AI service. Try again, or pick an example question.")
     except Exception as err:
         st.error(f"Could not run that: {err}")
