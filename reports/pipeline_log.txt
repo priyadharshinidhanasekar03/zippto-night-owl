@@ -1,0 +1,133 @@
+
+Q1
+ delivered_orders
+           316981
+
+Q2
+ rank      city     net_gmv
+    1 Bengaluru 32123771.74
+    2    Mumbai 29164027.49
+    3  Gurugram 17017372.66
+    4 Hyderabad 16815852.52
+
+Q3
+ night_share_pct
+           16.89
+
+Q4
+period    aov
+ night 475.08
+   day 575.30
+
+Q5
+period  on_time_pct
+ night        80.31
+   day        66.58
+
+Q6
+period  cm_per_order
+ night        -21.52
+   day         97.17
+
+Q7
+     city  cm_per_night_order  night_orders
+Hyderabad              -52.14          5061
+ Gurugram              -50.65          5239
+   Mumbai               -9.41          8973
+Bengaluru               -1.77         10070
+
+Q8
+ night_repeat_pct  night_customers
+            85.72             8968
+
+Q9
+period  refund_rate_pct
+ night            2.719
+   day            1.810
+
+Q10
+ duplicate_rows_removed
+                   3702
+
+Q11
+ utc_rows
+   102224
+
+Q12
+experiment_group  users  night_orders  night_orders_per_user  lift_vs_control_pct
+         control  20902       13589.0                 0.6501                 0.00
+   free_delivery  21098       15754.0                 0.7467                14.85
+
+by_hour_band
+  hour_band  orders    gmv  discount  net_revenue  rider  packaging  night_store  cm_per_order  total_cm
+00-04 Night   29343 475.08     10.84       113.71  58.00        7.0        70.23        -21.52 -631513.0
+      04-08    4329 577.28     11.63       139.44  34.00        7.0         0.00         98.44  426167.0
+      08-12   26216 572.89     11.63       138.48  34.00        7.0         0.00         97.48 2555447.0
+      12-16   30504 579.48     11.85       139.88  34.00        7.0         0.00         98.88 3016194.0
+      16-20   43957 572.92     11.65       138.48  34.00        7.0         0.00         97.48 4284814.0
+      20-24   39377 576.11     11.78       139.15  36.98        7.0         0.00         95.17 3747692.0
+
+by_city_period
+     city period  orders  net_revenue  rider  packaging  night_store  cm_per_order  total_cm
+Hyderabad  night    5061       114.65  58.00        7.0       101.80        -52.14 -263896.0
+ Gurugram  night    5239       112.68  58.00        7.0        98.34        -50.65 -265380.0
+   Mumbai  night    8973       113.01  58.00        7.0        57.42         -9.41  -84422.0
+Bengaluru  night   10070       114.39  58.00        7.0        51.16         -1.77  -17816.0
+Bengaluru    day   48679       138.80  34.81        7.0         0.00         96.98 4721095.0
+   Mumbai    day   44353       138.96  34.82        7.0         0.00         97.14 4308567.0
+Hyderabad    day   25581       138.94  34.80        7.0         0.00         97.14 2484849.0
+ Gurugram    day   25770       139.44  34.81        7.0         0.00         97.63 2515802.0
+
+by_store_night
+store_id      city  night_orders  orders_per_night  cm_per_order  total_cm
+  SHYD02 Hyderabad          1240              22.1        -54.05  -67021.0
+  SHYD00 Hyderabad          1260              22.5        -53.82  -67813.0
+  SGUR00  Gurugram          1269              22.7        -53.13  -67417.0
+  SHYD01 Hyderabad          1263              22.6        -52.31  -66070.0
+  SGUR01  Gurugram          1340              23.9        -50.33  -67437.0
+  SGUR03  Gurugram          1322              23.6        -50.14  -66292.0
+  SGUR02  Gurugram          1308              23.4        -49.11  -64235.0
+  SHYD03 Hyderabad          1298              23.2        -48.53  -62992.0
+  SMUM03    Mumbai          2245              40.1        -11.61  -26061.0
+  SMUM00    Mumbai          2169              38.7        -10.07  -21833.0
+  SMUM01    Mumbai          2248              40.1         -9.78  -21990.0
+  SMUM02    Mumbai          2311              41.3         -6.29  -14538.0
+  SBEN02 Bengaluru          2494              44.5         -2.75   -6856.0
+  SBEN00 Bengaluru          2517              44.9         -2.36   -5953.0
+  SBEN03 Bengaluru          2471              44.1         -2.28   -5644.0
+  SBEN01 Bengaluru          2588              46.2          0.25     637.0
+
+by_group_night
+experiment_group  orders    aov  fee  discount  net_revenue  cm_per_order
+         control   13589 474.54 25.0     10.97       126.99         -8.31
+   free_delivery   15754 475.54  0.0     10.73       102.26        -32.91
+
+refund_sensitivity
+period  cm_per_order  cm_if_margin_reversed  cm_if_full_refund_cost
+ night        -21.52                 -24.36                  -34.44
+   day         97.17                  94.88                   86.76
+
+weekly
+ week_no period  orders  cm_per_order
+       9    day   18008         97.61
+       9  night    3946        -18.96
+      10    day   18143         97.11
+      10  night    3766        -19.09
+      11    day   18177         96.82
+      11  night    3791        -19.42
+      12    day   18097         97.22
+      12  night    3560        -23.82
+      13    day   17884         96.86
+      13  night    3538        -23.72
+      14    day   18157         96.60
+      14  night    3637        -21.40
+      15    day   17981         97.97
+      15  night    3567        -23.60
+      16    day   17936         97.21
+      16  night    3538        -22.73
+ step                                           stage  row_count
+    0                                        Raw rows     340249
+    1 After de-duplication (UTC and city fixed first)     336547
+    2                      After removing test orders     335647
+    3    After folding refund rows onto parent orders     325642
+    4               Delivered orders (analysis table)     316981

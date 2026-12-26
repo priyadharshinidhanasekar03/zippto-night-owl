@@ -1,0 +1,6 @@
+step,stage,row_count
+0,Raw rows,340249
+1,After de-duplication (UTC and city fixed first),336547
+2,After removing test orders,335647
+3,After folding refund rows onto parent orders,325642
+4,Delivered orders (analysis table),316981

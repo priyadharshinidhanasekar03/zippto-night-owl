@@ -1,0 +1,366 @@
+{
+ "adjusted_frequency": {
+  "diff": 0.09683406443629237,
+  "ci_low": 0.06720642223141035,
+  "ci_high": 0.1264617066411744,
+  "p_value": 1.494992911068155e-10
+ },
+ "balance": [
+  {
+   "check": "Sample ratio (50/50)",
+   "control": 20902,
+   "free_delivery": 21098,
+   "p_value": 0.33887923920748797,
+   "std_diff": null
+  },
+  {
+   "check": "Pre-launch orders per user",
+   "control": 3.4141230504257964,
+   "free_delivery": 3.40757417764717,
+   "p_value": 0.8256813902954211,
+   "std_diff": -0.002149467801319628
+  },
+  {
+   "check": "Pre-launch GMV per user",
+   "control": 1972.910631996938,
+   "free_delivery": 1961.7794449710875,
+   "p_value": 0.5337231001392787,
+   "std_diff": -0.006073728251828266
+  },
+  {
+   "check": "Pre-launch variable CM per user",
+   "control": 333.56922748062385,
+   "free_delivery": 331.3982208455778,
+   "p_value": 0.484470544904155,
+   "std_diff": -0.006823269275550442
+  },
+  {
+   "check": "Days since signup",
+   "control": 256.56879724428285,
+   "free_delivery": 253.61716750402883,
+   "p_value": 0.008847049709197698,
+   "std_diff": -0.02554993072266113
+  },
+  {
+   "check": "City mix (chi-square)",
+   "control": null,
+   "free_delivery": null,
+   "p_value": 0.4924894781041237,
+   "std_diff": null
+  }
+ ],
+ "effects": [
+  {
+   "metric": "Conversion: placed any night order",
+   "control": 0.2117500717634676,
+   "free_delivery": 0.21528106929566784,
+   "diff": 0.0035309975322002363,
+   "ci_low": -0.004307380348424095,
+   "ci_high": 0.011369375412824567,
+   "lift_pct": 1.667530736964513,
+   "p_value": 0.3772729780691435,
+   "unit": "per user",
+   "p_holm": 0.754545956138287
+  },
+  {
+   "metric": "Frequency: night orders per assigned user",
+   "control": 0.6501291742416994,
+   "free_delivery": 0.74670584889563,
+   "diff": 0.0965766746539306,
+   "ci_low": 0.06696033469292803,
+   "ci_high": 0.12619301461493318,
+   "lift_pct": 14.854997818945158,
+   "p_value": 1.6435898650881002e-10,
+   "unit": "per user",
+   "p_holm": 9.8615391905286e-10
+  },
+  {
+   "metric": "Night AOV (GMV)",
+   "control": 474.54272205460296,
+   "free_delivery": 475.53594071346964,
+   "diff": 0.9932186588666809,
+   "ci_low": -4.206556439971015,
+   "ci_high": 6.192993757704377,
+   "lift_pct": 0.20930015627810994,
+   "p_value": 0.7081192214413168,
+   "unit": "per night order",
+   "p_holm": 0.754545956138287
+  },
+  {
+   "metric": "Night margin per order, before store cost",
+   "control": 61.985281492383535,
+   "free_delivery": 37.25838391519614,
+   "diff": -24.726897577187394,
+   "ci_low": -25.868078966020423,
+   "ci_high": -23.585716188354365,
+   "lift_pct": -39.891562935348965,
+   "p_value": 0.0,
+   "unit": "per night order",
+   "p_holm": 0
+  },
+  {
+   "metric": "Night margin per user, before store cost",
+   "control": 40.2984398717826,
+   "free_delivery": 27.821053189875816,
+   "diff": -12.477386681906783,
+   "ci_low": -14.155426942734978,
+   "ci_high": -10.799346421078587,
+   "lift_pct": -30.962455920393044,
+   "p_value": 4.1138844011639887e-48,
+   "unit": "per user",
+   "p_holm": 2.879719080814792e-47
+  },
+  {
+   "metric": "Day orders per user (CUPED)",
+   "control": 3.419204999788684,
+   "free_delivery": 3.4560042228844883,
+   "diff": 0.0367992230958043,
+   "ci_low": -0.008574500278725729,
+   "ci_high": 0.08217294647033432,
+   "lift_pct": 1.0762508565025668,
+   "p_value": 0.11192297593602585,
+   "unit": "per user",
+   "variance_reduction_pct": 40.06375387293637,
+   "p_holm": 0.33576892780807754
+  },
+  {
+   "metric": "All orders per user (CUPED)",
+   "control": 4.069320427700563,
+   "free_delivery": 4.202723690406807,
+   "diff": 0.1334032627062438,
+   "ci_low": 0.07937202359704021,
+   "ci_high": 0.1874345018154474,
+   "lift_pct": 3.2782688185020987,
+   "p_value": 1.3033340527342528e-06,
+   "unit": "per user",
+   "variance_reduction_pct": 32.30507854955279,
+   "p_holm": 6.516670263671264e-06
+  },
+  {
+   "metric": "Total margin per user, day+night, before store cost (CUPED)",
+   "control": 371.2304571156727,
+   "free_delivery": 364.97020167637726,
+   "diff": -6.260255439295463,
+   "ci_low": -11.587453915843533,
+   "ci_high": -0.9330569627473935,
+   "lift_pct": -1.6863528622989068,
+   "p_value": 0.021262345281516982,
+   "unit": "per user",
+   "variance_reduction_pct": 28.66634404288202,
+   "p_holm": 0.08504938112606793
+  }
+ ],
+ "weekly": [
+  {
+   "metric": "week 9",
+   "control": 0.07937039517749497,
+   "free_delivery": 0.10839890036970329,
+   "diff": 0.029028505192208315,
+   "ci_low": 0.022236467748224104,
+   "ci_high": 0.035820542636192526,
+   "lift_pct": 36.57346687929706,
+   "p_value": 5.436365036191945e-17,
+   "unit": "per user",
+   "week": 1
+  },
+  {
+   "metric": "week 10",
+   "control": 0.07889197206008994,
+   "free_delivery": 0.10034126457484122,
+   "diff": 0.021449292514751278,
+   "ci_low": 0.014909061688057577,
+   "ci_high": 0.02798952334144498,
+   "lift_pct": 27.188181451990978,
+   "p_value": 1.2929249656075033e-10,
+   "unit": "per user",
+   "week": 2
+  },
+  {
+   "metric": "week 11",
+   "control": 0.08511147258635537,
+   "free_delivery": 0.09536448952507347,
+   "diff": 0.010253016938718093,
+   "ci_low": 0.00365191158824401,
+   "ci_high": 0.016854122289192176,
+   "lift_pct": 12.046574483028982,
+   "p_value": 0.002332026913434466,
+   "unit": "per user",
+   "week": 3
+  },
+  {
+   "metric": "week 12",
+   "control": 0.07903549899531145,
+   "free_delivery": 0.09043511233292255,
+   "diff": 0.011399613337611095,
+   "ci_low": 0.005114044259490108,
+   "ci_high": 0.01768518241573208,
+   "lift_pct": 14.423409078858782,
+   "p_value": 0.00037842667592639473,
+   "unit": "per user",
+   "week": 4
+  },
+  {
+   "metric": "week 13",
+   "control": 0.08013587216534303,
+   "free_delivery": 0.08830220874016495,
+   "diff": 0.008166336574821922,
+   "ci_low": 0.0018535520100823105,
+   "ci_high": 0.014479121139561534,
+   "lift_pct": 10.1906129604136,
+   "p_value": 0.011228924310686601,
+   "unit": "per user",
+   "week": 5
+  },
+  {
+   "metric": "week 14",
+   "control": 0.08147545689407712,
+   "free_delivery": 0.09166745663096028,
+   "diff": 0.010191999736883159,
+   "ci_low": 0.0038111785136441803,
+   "ci_high": 0.016572820960122137,
+   "lift_pct": 12.50928822667832,
+   "p_value": 0.001744011441809047,
+   "unit": "per user",
+   "week": 6
+  },
+  {
+   "metric": "week 15",
+   "control": 0.08185819538800115,
+   "free_delivery": 0.08797042373684709,
+   "diff": 0.006112228348845936,
+   "ci_low": -0.0003055919758819291,
+   "ci_high": 0.0125300486735738,
+   "lift_pct": 7.4668496170413645,
+   "p_value": 0.06194736126154573,
+   "unit": "per user",
+   "week": 7
+  },
+  {
+   "metric": "week 16",
+   "control": 0.08425031097502632,
+   "free_delivery": 0.08422599298511707,
+   "diff": -2.4317989909247717e-05,
+   "ci_low": -0.006316676041300683,
+   "ci_high": 0.006268040061482187,
+   "lift_pct": -0.028863976438563074,
+   "p_value": 0.9939562536863749,
+   "unit": "per user",
+   "week": 8
+  }
+ ],
+ "novelty_slope": {
+  "metric": "Change in night orders per user per week",
+  "control": 0.0004664625394699072,
+  "free_delivery": -0.002908197120918706,
+  "diff": -0.003374659660388613,
+  "ci_low": -0.004253921834780091,
+  "ci_high": -0.002495397485997135,
+  "lift_pct": -723.4578073994132,
+  "p_value": 5.369971255850664e-14,
+  "unit": "per user"
+ },
+ "halves": [
+  {
+   "metric": "Weeks 1-4",
+   "control": 0.32240933881925177,
+   "free_delivery": 0.39453976680254055,
+   "diff": 0.07213042798328878,
+   "ci_low": 0.054913287079052624,
+   "ci_high": 0.08934756888752493,
+   "lift_pct": 22.37231348429592,
+   "p_value": 2.1875036141309888e-16,
+   "unit": "per user"
+  },
+  {
+   "metric": "Weeks 5-8",
+   "control": 0.3277198354224476,
+   "free_delivery": 0.3521660820930894,
+   "diff": 0.024446246670641825,
+   "ci_low": 0.008000035423320402,
+   "ci_high": 0.04089245791796325,
+   "lift_pct": 7.459495589923438,
+   "p_value": 0.003574988046964327,
+   "unit": "per user"
+  },
+  {
+   "metric": "Weeks 5-8 minus 1-4",
+   "control": 0.005310496603195866,
+   "free_delivery": -0.04237368470945113,
+   "diff": -0.047684181312647,
+   "ci_low": -0.0637056674462742,
+   "ci_high": -0.03166269517901978,
+   "lift_pct": -897.9232052224754,
+   "p_value": 5.42835951691934e-09,
+   "unit": "per user"
+  }
+ ],
+ "by_city": [
+  {
+   "metric": "Bengaluru",
+   "control": 0.6645596291613991,
+   "free_delivery": 0.7359062715368712,
+   "diff": 0.07134664237547206,
+   "ci_low": 0.020797572951166646,
+   "ci_high": 0.12189571179977747,
+   "lift_pct": 10.73592786030407,
+   "p_value": 0.005667733734074653,
+   "unit": "per user"
+  },
+  {
+   "metric": "Gurugram",
+   "control": 0.6279620853080569,
+   "free_delivery": 0.7653526414588362,
+   "diff": 0.13739055615077933,
+   "ci_low": 0.06651633565660792,
+   "ci_high": 0.20826477664495074,
+   "lift_pct": 21.87879799835052,
+   "p_value": 0.00014499748051148608,
+   "unit": "per user"
+  },
+  {
+   "metric": "Hyderabad",
+   "control": 0.644867327794157,
+   "free_delivery": 0.7123691977461766,
+   "diff": 0.06750186995201957,
+   "ci_low": -0.0016526257342504846,
+   "ci_high": 0.13665636563828962,
+   "lift_pct": 10.46755930137095,
+   "p_value": 0.055727479742554833,
+   "unit": "per user"
+  },
+  {
+   "metric": "Mumbai",
+   "control": 0.6503038055644388,
+   "free_delivery": 0.7681227493345859,
+   "diff": 0.11781894377014712,
+   "ci_low": 0.06362322407184147,
+   "ci_high": 0.1720146634684528,
+   "lift_pct": 18.11752334247603,
+   "p_value": 2.0356182601316462e-05,
+   "unit": "per user"
+  }
+ ],
+ "city_interaction_p": 0.32088058205533077,
+ "habit": {
+  "naive_day_orders_adopters": 3.4391168599464765,
+  "naive_day_orders_non_adopters": 3.437303221118915,
+  "pre_day_orders_adopters": 3.4539473684210527,
+  "pre_day_orders_non_adopters": 3.399128118188423,
+  "did": {
+   "metric": "Day orders: adopters minus non-adopters, change pre to post",
+   "control": 0.038175102930491644,
+   "free_delivery": -0.014830508474576272,
+   "diff": -0.05300561140506792,
+   "ci_low": -0.11406921526768163,
+   "ci_high": 0.008057992457545786,
+   "lift_pct": -138.8486404387156,
+   "p_value": 0.08887594453800468,
+   "unit": "per user"
+  },
+  "experiment_day_orders_per_extra_night_order": {
+   "estimate": 0.38103634472474146,
+   "ci_low": -0.08878438100557184,
+   "ci_high": 0.8508570704550547
+  }
+ }
+}

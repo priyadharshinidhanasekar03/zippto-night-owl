@@ -1,0 +1,173 @@
+{
+ "city_scenarios": [
+  {
+   "city": "Bengaluru",
+   "policy": "Everyone pays the fee",
+   "orders_per_store_night": 42.79778961732186,
+   "var_cm_per_order": 60.561842459983154,
+   "breakeven_orders_per_store_night": 37.97770851373533,
+   "cm_per_order": 6.820749273499892,
+   "monthly_cm": 35029.55909276992,
+   "extra_fee_to_breakeven": 0.0
+  },
+  {
+   "city": "Bengaluru",
+   "policy": "Free for everyone",
+   "orders_per_store_night": 43.69373338584227,
+   "var_cm_per_order": 37.68071222672065,
+   "breakeven_orders_per_store_night": 61.03918594110313,
+   "cm_per_order": -14.958415212667497,
+   "monthly_cm": -78430.6807412425,
+   "extra_fee_to_breakeven": 14.958415212667497
+  },
+  {
+   "city": "Gurugram",
+   "policy": "Everyone pays the fee",
+   "orders_per_store_night": 21.127750507786054,
+   "var_cm_per_order": 61.36992144053601,
+   "breakeven_orders_per_store_night": 37.47764289104672,
+   "cm_per_order": -47.49164425962682,
+   "monthly_cm": -120406.993334631,
+   "extra_fee_to_breakeven": 47.49164425962682
+  },
+  {
+   "city": "Gurugram",
+   "policy": "Free for everyone",
+   "orders_per_store_night": 24.744691702103207,
+   "var_cm_per_order": 36.22121485797524,
+   "breakeven_orders_per_store_night": 63.498698456647226,
+   "cm_per_order": -56.7280135134782,
+   "monthly_cm": -168446.06463165153,
+   "extra_fee_to_breakeven": 56.7280135134782
+  },
+  {
+   "city": "Hyderabad",
+   "policy": "Everyone pays the fee",
+   "orders_per_store_night": 21.68479821572156,
+   "var_cm_per_order": 64.0982329218107,
+   "breakeven_orders_per_store_night": 35.88242444695194,
+   "cm_per_order": -41.966853648028405,
+   "monthly_cm": -109205.1303727457,
+   "extra_fee_to_breakeven": 41.966853648028405
+  },
+  {
+   "city": "Hyderabad",
+   "policy": "Free for everyone",
+   "orders_per_store_night": 22.083272643642914,
+   "var_cm_per_order": 38.7393286407767,
+   "breakeven_orders_per_store_night": 59.37118893637818,
+   "cm_per_order": -65.41190098515008,
+   "monthly_cm": -173341.06123128522,
+   "extra_fee_to_breakeven": 65.41190098515008
+  },
+  {
+   "city": "Mumbai",
+   "policy": "Everyone pays the fee",
+   "orders_per_store_night": 37.30319309927361,
+   "var_cm_per_order": 63.7952283502661,
+   "breakeven_orders_per_store_night": 36.05285315967376,
+   "cm_per_order": 2.1383081536734068,
+   "monthly_cm": 9571.886635467617,
+   "extra_fee_to_breakeven": 0.0
+  },
+  {
+   "city": "Mumbai",
+   "policy": "Free for everyone",
+   "orders_per_store_night": 41.54503427721488,
+   "var_cm_per_order": 36.813890769885155,
+   "breakeven_orders_per_store_night": 62.47641724089287,
+   "cm_per_order": -18.547719588959126,
+   "monthly_cm": -92467.8775304972,
+   "extra_fee_to_breakeven": 18.547719588959126
+  }
+ ],
+ "policies": [
+  {
+   "policy": "Status quo: half free, 4 cities",
+   "monthly_cm": -348848.1810569078,
+   "vs_status_quo": 0.0
+  },
+  {
+   "policy": "Free for everyone, 4 cities",
+   "monthly_cm": -512685.68413467647,
+   "vs_status_quo": -163837.50307776866
+  },
+  {
+   "policy": "End waiver, 4 cities",
+   "monthly_cm": -185010.67797913917,
+   "vs_status_quo": 163837.50307776863
+  },
+  {
+   "policy": "End waiver, Bengaluru + Mumbai only",
+   "monthly_cm": 44601.44572823754,
+   "vs_status_quo": 393449.6267851454
+  },
+  {
+   "policy": "Shut night delivery",
+   "monthly_cm": 0.0,
+   "vs_status_quo": 348848.1810569078
+  }
+ ],
+ "night_repeat": 85.71587867975022,
+ "day_repeat": 80.20191461267606,
+ "retention": [
+  {
+   "week": 1,
+   "night_customers": 3191,
+   "pct_back_next_week": 34.03321842682545
+  },
+  {
+   "week": 2,
+   "night_customers": 3128,
+   "pct_back_next_week": 32.41687979539642
+  },
+  {
+   "week": 3,
+   "night_customers": 3099,
+   "pct_back_next_week": 31.68764117457244
+  },
+  {
+   "week": 4,
+   "night_customers": 2989,
+   "pct_back_next_week": 32.48578119772499
+  },
+  {
+   "week": 5,
+   "night_customers": 2961,
+   "pct_back_next_week": 32.6241134751773
+  },
+  {
+   "week": 6,
+   "night_customers": 3031,
+   "pct_back_next_week": 30.781920158363576
+  },
+  {
+   "week": 7,
+   "night_customers": 2932,
+   "pct_back_next_week": 31.480218281036834
+  },
+  {
+   "week": 8,
+   "night_customers": 2959,
+   "pct_back_next_week": null
+  }
+ ],
+ "service": [
+  {
+   "period": "night",
+   "promise_min": 15,
+   "avg_minutes": 12.51439866407661,
+   "on_time_vs_own_promise": 80.31216985311659,
+   "within_10_min": 28.35088436765157,
+   "within_15_min": 80.31216985311659
+  },
+  {
+   "period": "day",
+   "promise_min": 10,
+   "avg_minutes": 9.121946489545168,
+   "on_time_vs_own_promise": 66.58401612378188,
+   "within_10_min": 66.58401612378188,
+   "within_15_min": 96.78771046452837
+  }
+ ]
+}

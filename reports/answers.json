@@ -1,0 +1,176 @@
+[
+ {
+  "q": 1,
+  "result": [
+   {
+    "delivered_orders": 316981
+   }
+  ],
+  "sql": "SELECT count(*) AS delivered_orders FROM orders_clean;"
+ },
+ {
+  "q": 2,
+  "result": [
+   {
+    "rank": 1,
+    "city": "Bengaluru",
+    "net_gmv": 32123771.74
+   },
+   {
+    "rank": 2,
+    "city": "Mumbai",
+    "net_gmv": 29164027.49
+   },
+   {
+    "rank": 3,
+    "city": "Gurugram",
+    "net_gmv": 17017372.66
+   },
+   {
+    "rank": 4,
+    "city": "Hyderabad",
+    "net_gmv": 16815852.52
+   }
+  ],
+  "sql": "SELECT rank() OVER (ORDER BY sum(gmv - refund_amt) DESC) AS rank, city, round(sum(gmv - refund_amt), 2) AS net_gmv\nFROM orders_clean WHERE since_launch GROUP BY city ORDER BY rank;"
+ },
+ {
+  "q": 3,
+  "result": [
+   {
+    "night_share_pct": 16.89
+   }
+  ],
+  "sql": "SELECT round(100.0 * avg(is_night::INT), 2) AS night_share_pct FROM orders_clean WHERE since_launch;"
+ },
+ {
+  "q": 4,
+  "result": [
+   {
+    "period": "night",
+    "aov": 475.08
+   },
+   {
+    "period": "day",
+    "aov": 575.3
+   }
+  ],
+  "sql": "SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, round(avg(gmv), 2) AS aov\nFROM orders_clean WHERE since_launch GROUP BY 1 ORDER BY 1 DESC;"
+ },
+ {
+  "q": 5,
+  "result": [
+   {
+    "period": "night",
+    "on_time_pct": 80.31
+   },
+   {
+    "period": "day",
+    "on_time_pct": 66.58
+   }
+  ],
+  "sql": "SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, round(100.0 * avg(on_time::INT), 2) AS on_time_pct\nFROM orders_clean WHERE since_launch GROUP BY 1 ORDER BY 1 DESC;"
+ },
+ {
+  "q": 6,
+  "result": [
+   {
+    "period": "night",
+    "cm_per_order": -21.52
+   },
+   {
+    "period": "day",
+    "cm_per_order": 97.17
+   }
+  ],
+  "sql": "SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, round(avg(cm), 2) AS cm_per_order\nFROM orders_clean WHERE since_launch GROUP BY 1 ORDER BY 1 DESC;"
+ },
+ {
+  "q": 7,
+  "result": [
+   {
+    "city": "Hyderabad",
+    "cm_per_night_order": -52.14,
+    "night_orders": 5061
+   },
+   {
+    "city": "Gurugram",
+    "cm_per_night_order": -50.65,
+    "night_orders": 5239
+   },
+   {
+    "city": "Mumbai",
+    "cm_per_night_order": -9.41,
+    "night_orders": 8973
+   },
+   {
+    "city": "Bengaluru",
+    "cm_per_night_order": -1.77,
+    "night_orders": 10070
+   }
+  ],
+  "sql": "WITH o AS (\n  SELECT city, count(*) AS n, sum(net_revenue - rider_cost - packaging_cost) AS pre_store\n  FROM orders_clean WHERE since_launch AND is_night GROUP BY city\n), s AS (\n  SELECT city, count(*) * 2300.0 * (SELECT date_diff('day', DATE '2026-09-28', max(created_ist)::DATE) + 1 FROM orders_clean) AS store_cost\n  FROM stores WHERE night_enabled GROUP BY city\n)\nSELECT city, round((pre_store - store_cost) / n, 2) AS cm_per_night_order, n AS night_orders\nFROM o JOIN s USING (city) ORDER BY cm_per_night_order;"
+ },
+ {
+  "q": 8,
+  "result": [
+   {
+    "night_repeat_pct": 85.72,
+    "night_customers": 8968
+   }
+  ],
+  "sql": "WITH c AS (SELECT customer_id, count(*) AS n FROM orders_clean WHERE since_launch AND is_night GROUP BY 1)\nSELECT round(100.0 * avg((n >= 2)::INT), 2) AS night_repeat_pct, count(*) AS night_customers FROM c;"
+ },
+ {
+  "q": 9,
+  "result": [
+   {
+    "period": "night",
+    "refund_rate_pct": 2.719
+   },
+   {
+    "period": "day",
+    "refund_rate_pct": 1.81
+   }
+  ],
+  "sql": "SELECT CASE WHEN is_night THEN 'night' ELSE 'day' END AS period, round(100.0 * sum(refund_amt) / sum(gmv), 3) AS refund_rate_pct\nFROM orders_clean WHERE since_launch GROUP BY 1 ORDER BY 1 DESC;"
+ },
+ {
+  "q": 10,
+  "result": [
+   {
+    "duplicate_rows_removed": 3702
+   }
+  ],
+  "sql": "SELECT (SELECT count(*) FROM typed) - (SELECT count(*) FROM dedup) AS duplicate_rows_removed;"
+ },
+ {
+  "q": 11,
+  "result": [
+   {
+    "utc_rows": 102224
+   }
+  ],
+  "sql": "SELECT count(*) AS utc_rows FROM raw_orders WHERE ends_with(created_at, 'Z');"
+ },
+ {
+  "q": 12,
+  "result": [
+   {
+    "experiment_group": "control",
+    "users": 20902,
+    "night_orders": 13589.0,
+    "night_orders_per_user": 0.6501,
+    "lift_vs_control_pct": 0.0
+   },
+   {
+    "experiment_group": "free_delivery",
+    "users": 21098,
+    "night_orders": 15754.0,
+    "night_orders_per_user": 0.7467,
+    "lift_vs_control_pct": 14.85
+   }
+  ],
+  "sql": "WITH u AS (\n  SELECT e.experiment_group, e.customer_id, count(o.order_id) AS n\n  FROM experiment e LEFT JOIN orders_clean o\n    ON o.customer_id = e.customer_id AND o.is_night AND o.since_launch\n  GROUP BY 1, 2\n), g AS (SELECT experiment_group, count(*) AS users, sum(n) AS night_orders, avg(n) AS per_user FROM u GROUP BY 1)\nSELECT experiment_group, users, night_orders, round(per_user, 4) AS night_orders_per_user,\n  round(100 * (per_user / max(per_user) FILTER (WHERE experiment_group = 'control') OVER () - 1), 2) AS lift_vs_control_pct\nFROM g ORDER BY experiment_group;"
+ }
+]
